@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# data and generated outputs
+data/*
+!data/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# local experiment models; the two released models are committed
+models/*
+!models/.gitkeep
+!models/with-tops/
+!models/logs-only/

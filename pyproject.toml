@@ -1,0 +1,18 @@
+[project]
+name = "well-log-lithology"
+version = "0.1.0"
+description = "Lithology prediction from wireline well logs (FORCE 2020 North Sea data) with a FastAPI service"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

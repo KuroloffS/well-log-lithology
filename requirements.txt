@@ -1,0 +1,9 @@
+# Runtime dependencies for the API (kept small so the Docker image stays small)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+python-multipart>=0.0.9
+pandas>=2.2
+numpy>=1.26
+lightgbm>=4.3
+lasio>=0.31
