@@ -15,14 +15,20 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from lithology.data import TARGET, load_blind_test  # noqa: E402
+from lithology.data import TARGET, read_force_csv  # noqa: E402
 from lithology.labels import NAMES  # noqa: E402
 from lithology.las_io import read_las  # noqa: E402
 from lithology.plots import plot_well  # noqa: E402
 from lithology.predictor import Predictor  # noqa: E402
 
 MODELS_DIR = Path(os.getenv("MODELS_DIR", ROOT / "models"))
-DATA_DIRS = [ROOT / "data" / "raw", ROOT / "data" / "sample"]
+# Blind test wells: the full download if present, else the copy bundled with the demo
+# (10 FORCE 2020 blind wells, CC BY 4.0), else synthetic wells.
+BLIND_FILES = [
+    ROOT / "data" / "raw" / "hidden_test.csv",
+    ROOT / "demo" / "blind_wells.csv.gz",
+    ROOT / "data" / "sample" / "hidden_test.csv",
+]
 
 st.set_page_config(page_title="Well-log lithology", layout="wide")
 st.title("Lithology from well logs")
@@ -36,9 +42,9 @@ def get_predictor() -> Predictor:
 
 @st.cache_data
 def get_blind_wells() -> pd.DataFrame | None:
-    for folder in DATA_DIRS:
-        if (folder / "hidden_test.csv").exists():
-            return load_blind_test(folder)
+    for path in BLIND_FILES:
+        if path.exists():
+            return read_force_csv(path)
     return None
 
 
@@ -60,7 +66,7 @@ if source == "Upload a LAS file":
 else:
     blind = get_blind_wells()
     if blind is None:
-        st.info("No test data found. Run `make data` or `make sample`.")
+        st.info("No test wells found. Run `make data` or `make sample`.")
     else:
         name = st.selectbox("Well", sorted(blind.WELL.unique()))
         well_df = blind[blind.WELL == name].sort_values("DEPTH_MD").reset_index(drop=True)

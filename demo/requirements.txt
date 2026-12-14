@@ -1,0 +1,7 @@
+# Used by Streamlit Community Cloud (it reads the requirements file next to the entrypoint first)
+streamlit>=1.36
+pandas>=2.2
+numpy>=1.26
+lightgbm>=4.3
+lasio>=0.31
+matplotlib>=3.8
