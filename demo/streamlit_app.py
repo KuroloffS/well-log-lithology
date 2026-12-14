@@ -53,7 +53,7 @@ if not predictor.models:
     st.error(f"No trained model in {MODELS_DIR}. Run `make train-sample` or `make train` first.")
     st.stop()
 
-source = st.radio("Input", ["Upload a LAS file", "Blind test well"], horizontal=True)
+source = st.radio("Input", ["Upload a LAS file", "Blind test well"], index=1, horizontal=True)
 well_df, truth = None, None
 if source == "Upload a LAS file":
     upload = st.file_uploader("LAS 2.0 file", type=["las", "LAS"])
